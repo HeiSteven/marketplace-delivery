@@ -1,0 +1,20 @@
+schemaVersion: v0.2
+# Default CI configuration - use ci.dev.yml, ci.qa.yml, or ci.prod.yml for specific environments
+prepare:
+  steps:
+    - name: Install dependencies
+      command: nix-env -iA nixpkgs.jq
+test:
+  steps: []
+run:
+  delivery:
+    steps:
+      - name: Validate API authentication
+        command: bash scripts/get-provider.sh keycload v0 > /dev/null && echo "API authentication successfull"
+    plan: 101
+    replicas: 1
+    env:
+      CS_API: ${{ workspace.env.CS_API }}
+      CS_RESOURCE_GROUP_ID: ${{ workspace.env.CS_RESOURCE_GROUP_ID }}
+      CS_WORKSPACE_PLAN_ID: ${{ workspace.env.CS_WORKSPACE_PLAN_ID }}
+      CS_TOKEN: ${{ vault.CS_TOKEN }}
