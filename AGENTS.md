@@ -23,3 +23,12 @@
 - Use actual execution evidence instead of assumptions.
 - Document architectural decisions and known limitations.
 - Do not claim successful execution without verification.
+- ## Documentation
+- Keep the README focused on onboarding and navigation.
+- Document component responsibilities and architecture
+ under docs/architecture/.
+- Document known limitations alongside implemented
+ capabilities.
+- Update documentation when behaviour changes.
+- Avoid redundant implementation comments.
+- Distinguish implemented, validated and planned behaviour.

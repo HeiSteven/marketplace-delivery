@@ -23,3 +23,13 @@ provider orchestration, lifecycle management and migration.
 | Provider Read | scripts/get-provider.sh |
 ## Usage
 bash scripts/get-provider.sh keycload v0
+## Architecture Documentation
+- [Delivery Runner](docs/architecture/delivery-runner.md)
+## Engineering Contracts
+- [Action Contract](contracts/action.schema.json)
+- [Evidence Contract](contracts/evidence.schema.json)
+## Agent Integration
+Repository-level engineering instructions are defined
+in [AGENTS.md](AGENTS.md).
+The engineering core operates independently of
+AI models, agents and agent frameworks.

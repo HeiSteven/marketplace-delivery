@@ -9,8 +9,8 @@ test:
 run:
   delivery:
     steps:
-      - name: Validate API authentication
-        command: bash scripts/get-provider.sh keycload v0 > /dev/null && echo "API authentication successfull"
+      - name: Start delivery runner
+        command: bash scripts/delivery-runner.sh
     plan: 101
     replicas: 1
     env:
