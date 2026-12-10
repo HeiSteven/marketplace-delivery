@@ -1,0 +1,76 @@
+name: keycload
+schemaVersion: v0
+backend:
+  landscape:
+    gitUrl: https://github.com/HeiSteven/codesphere-keycloak.git
+author: ISO-Gruppe
+category: Identity & Access Management
+description: Open-source identity and access management providing Single
+  Sign-On, OpenID Connect, SAML and centralized user management
+displayName: Keycloak
+iconUrl: https://www.keycloak.org/resources/images/keycloak_icon_512px.svg
+configSchema:
+  type: object
+  properties:
+    POSTGRES_HOST:
+      type: string
+      description: Internal PostgreSQL hostname
+      format: hostname
+      x-update-constraint: immutable
+    POSTGRES_DATABASE:
+      type: string
+      description: PostgreSQL database name
+      default: keycloak
+      x-update-constraint: immutable
+    POSTGRES_USERNAME:
+      type: string
+      description: PostgreSQL application user
+      default: keycloak
+      x-update-constraint: immutable
+  required:
+    - POSTGRES_HOST
+    - POSTGRES_DATABASE
+    - POSTGRES_USERNAME
+  additionalProperties: false
+detailsSchema:
+  type: object
+  properties:
+    hostname:
+      type: string
+      format: uri
+  additionalProperties: false
+secretsSchema:
+  type: object
+  properties:
+    KC_DB_PASSWORD:
+      type: string
+      format: password
+      description: Password of the existing PostgreSQL application user
+    KC_ADMIN_PASSWORD:
+      type: string
+      format: password
+      pattern: ^.{16,}$
+      description: Initial Keycloak administrator password
+  required:
+    - KC_DB_PASSWORD
+    - KC_ADMIN_PASSWORD
+  additionalProperties: false
+resourceParameters: {}
+plans: []
+versions:
+  0.0.3:
+    ciProfile: dev
+    gitRef: 5d86dc75201ba64d05e622db31a73d9788e9d7bb
+    appVersion: 26.8.2
+    description: Explicit log level configuration. Backward-compatible provider update.
+  0.0.2:
+    ciProfile: dev
+    gitRef: 51f99ed9f960cbcebc6799f4d064bf673527ffd8
+    appVersion: 26.8.2
+    description: Automatic hostname resolution using native workspace constants.
+  0.0.1:
+    ciProfile: dev
+    gitRef: master
+    appVersion: 26.8.2
+    description: Initial Keycloak provider with PostgreSQL integration,
+      parameterized configuration, Vault-based secrets and HTTP readiness checks

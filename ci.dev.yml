@@ -3,7 +3,7 @@ schemaVersion: v0.2
 prepare:
   steps:
     - name: Install dependencies
-      command: nix-env -iA nixpkgs.jq
+      command: nix-env -iA nixpkgs.jq nixpkgs.check-jsonschema nixpkgs.util-linux
 test:
   steps: []
 run:

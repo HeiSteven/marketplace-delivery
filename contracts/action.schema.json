@@ -1,62 +1,84 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Engineering Action",
-  "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "schemaVersion",
-    "requestId",
-    "operation",
-    "service",
-    "target",
-    "spec"
-  ],
-  "properties": {
-    "schemaVersion": {
-      "const": "1.0"
-    },
-    "requestId": {
-      "type": "string",
-      "minLength": 1
-    },
-    "operation": {
-      "const": "workspace.create"
-    },
-    "service": {
-      "type": "string",
-      "minLength": 1
-    },
-    "target": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["platform", "environment"],
-      "properties": {
-        "platform": {
-          "const": "codesphere"
-        },
-        "environment": {
-          "enum": ["dev", "int", "preprod", "prod"]
-        }
-      }
-    },
-    "spec": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["workspaceName", "gitUrl", "gitRef"],
-      "properties": {
-        "workspaceName": {
-          "type": "string",
-          "minLength": 1
-        },
-        "gitUrl": {
-          "type": "string",
-          "minLength": 1
-        },
-        "gitRef": {
-          "type": "string",
-          "pattern": "^[a-f0-9]{40}$"
-        }
-      }
-    }
-  }
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Marketplace Delivery Action",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+   "schemaVersion",
+   "requestId",
+   "operation",
+   "service",
+   "target",
+   "spec"
+ ],
+ "properties": {
+   "schemaVersion": {
+     "const": "2.0"
+   },
+   "requestId": {
+     "type": "string",
+     "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+   },
+   "operation": {
+     "enum": ["provider.read"]
+   },
+   "service": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9-]*$"
+   },
+   "target": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": ["platform", "environment"],
+     "properties": {
+       "platform": {
+         "const": "codesphere"
+       },
+       "environment": {
+         "enum": ["dev", "int", "preprod", "prod"]
+       }
+     }
+   },
+   "spec": {
+     "type": "object"
+   }
+ },
+ "allOf": [
+   {
+     "if": {
+       "properties": {
+         "operation": {
+           "const": "provider.read"
+         }
+       }
+     },
+     "then": {
+       "properties": {
+         "spec": {
+           "$ref": "#/$defs/providerRead"
+         }
+       }
+     }
+   }
+ ],
+ "$defs": {
+   "providerRead": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+       "providerName",
+       "providerSchemaVersion"
+     ],
+     "properties": {
+       "providerName": {
+         "type": "string",
+         "minLength": 1
+       },
+       "providerSchemaVersion": {
+         "type": "string",
+         "pattern": "^v[0-9]+$"
+       }
+     }
+   }
+ }
 }
